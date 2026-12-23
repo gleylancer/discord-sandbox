@@ -11,13 +11,13 @@ Andere Programme bleiben unberührt — gematcht wird ausschließlich auf die Cg
 ## Installation (einmalig, braucht sudo)
 
 ```bash
-sudo bash /home/dickj/Documents/Strata/Workspace/discord-sandbox/apply.sh
+sudo bash discord-sandbox/apply.sh
 ```
 
 Danach Test:
 
 ```bash
-sudo bash /home/dickj/Documents/Strata/Workspace/discord-sandbox/test.sh
+sudo bash discord-sandbox/test.sh
 ```
 
 ## Wie es funktioniert
@@ -28,7 +28,7 @@ sudo bash /home/dickj/Documents/Strata/Workspace/discord-sandbox/test.sh
 | `flatpak-lan-isolate.service` | systemd-Unit für den Helper (startet beim Booten). |
 | `apply.sh` | Installer: Voraussetzungs-Check, Backup der alten Config, erster Sync, Service aktivieren. |
 | `test.sh` | Verifikation: Ruleset-Display, Sicherheitscheck (keine andere app-Cgroup darf in den Regeln stehen), Sandbox-Sonde (LAN/Internet/DNS), Host-LAN-Check. |
-| `setup.sh`, `finalize.sh` | **Veralteter Versuch** (blockierte app.slice komplett → hätte Strata etc. aus dem LAN geworfen). Nicht mehr ausführen! `finalize.sh` hat die kaputte `/etc/nftables.conf` erzeugt; apply.sh ersetzt sie (mit Backup). |
+| `setup.sh`, `finalize.sh` | **Veralteter Versuch** (blockierte app.slice komplett → hätte andere Programme aus dem LAN geworfen). Nicht mehr ausführen! `finalize.sh` hat die kaputte `/etc/nftables.conf` erzeugt; apply.sh ersetzt sie (mit Backup). |
 
 ## Portabilität (anderes System)
 
@@ -76,7 +76,7 @@ wenn etwas fehlt):
   pro Scope aus dem Pfad ermittelt, auf diesem System z.B. 5 unter
   `/user.slice/…/app.slice/`).
 - Der Vergleich ist **identitätsbasiert** (`== <id>`), kein Level-Bereich:
-  Andere Cgroups auf Level 5 (z.B. Strata, Firefox, Steam — alle liegen in
+  Andere Cgroups auf Level 5 (alle liegen in
   `app.slice`) matchen nie, solange ihre IDs nicht in den Regeln stehen.
 - `stat -c %i` auf ein cgroup-v2-Verzeichnis liefert exakt die vom Kernel
   verwendete Cgroup-ID (`kn->id` via `kernfs_id_ino()` bei 64-bit `ino_t`).
