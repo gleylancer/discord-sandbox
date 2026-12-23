@@ -28,7 +28,7 @@ sudo bash discord-sandbox/test.sh
 | `flatpak-lan-isolate.service` | systemd-Unit für den Helper (startet beim Booten). |
 | `apply.sh` | Installer: Voraussetzungs-Check, Backup der alten Config, erster Sync, Service aktivieren. |
 | `test.sh` | Verifikation: Ruleset-Display, Sicherheitscheck (keine andere app-Cgroup darf in den Regeln stehen), Sandbox-Sonde (LAN/Internet/DNS), Host-LAN-Check. |
-| `setup.sh`, `finalize.sh` | **Veralteter Versuch** (blockierte app.slice komplett → hätte andere Programme aus dem LAN geworfen). Nicht mehr ausführen! `finalize.sh` hat die kaputte `/etc/nftables.conf` erzeugt; apply.sh ersetzt sie (mit Backup). |
+
 
 ## Portabilität (anderes System)
 
