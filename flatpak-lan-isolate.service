@@ -1,0 +1,13 @@
+[Unit]
+Description=Discord (Flatpak) LAN-Isolation via nftables
+Documentation=file:///home/dickj/Documents/Strata/Workspace/discord-sandbox/README.md
+After=nftables.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/flatpak-lan-isolate.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
