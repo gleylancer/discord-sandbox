@@ -3,8 +3,7 @@
 **English summary:** see [README.en.md](README.en.md).
 
 **Ziel:** Discord darf ins Internet + DNS, aber **nicht ins LAN**.
-**Garantie:** Strata, Firefox, Steam, Syncthing, KDE Connect, Konsole u.a.
-bleiben unberührt — gematcht wird ausschließlich auf die Cgroup-IDs
+Andere Programme bleiben unberührt — gematcht wird ausschließlich auf die Cgroup-IDs
 (kernfs-Inodes) der Discord-Scopes/Units (Flatpak:
 `app-flatpak-com.discordapp.Discord-*.scope`; nativ:
 `app-discord@*.service` / `app-discord-*.scope`).
